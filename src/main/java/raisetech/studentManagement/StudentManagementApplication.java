@@ -2,25 +2,45 @@ package raisetech.studentManagement;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @SpringBootApplication
 @RestController
 public class StudentManagementApplication {
 
-	private String name = "Enami Kouji";
+	@Autowired
+	private StudentRepository repository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(StudentManagementApplication.class, args);
 	}
 
-	@GetMapping("/name")
-	public String getName() {
-		return name;
+	@GetMapping("/student")
+	public Student getStudent(@RequestParam("name") String name) {
+		return repository.searchByName(name);
 	}
 
-	@PostMapping("/name")
-	public void setName(String name) {
-		this.name = name;
+	@PostMapping("/student")
+	public void registerStudent(@RequestParam("name") String name,
+								@RequestParam("age") int age) {
+		repository.registerStudent(name, age);
+	}
+
+	@PatchMapping("/student")
+	public void updateStudent(@RequestParam("name") String name,
+							  @RequestParam("age") int age) {
+		repository.updateStudent(name, age);
+	}
+
+	@DeleteMapping("/student")
+	public void deleteStudent(@RequestParam("name") String name) {
+		repository.deleteStudent(name);
+	}
+
+	@GetMapping("/students")
+	public List<Student> getStudents() {
+		return repository.searchAll();
 	}
 }
